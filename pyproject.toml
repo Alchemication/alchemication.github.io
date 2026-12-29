@@ -1,0 +1,12 @@
+[project]
+name = "alchemication"
+version = "0.1.0"
+description = "Local visual editor and preview server for Adam Napora’s personal site, alchemication.com."
+authors = [{ name = "Adam Napora" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Homepage = "https://alchemication.com"
+Repository = "https://github.com/Alchemication/alchemication.github.io"
