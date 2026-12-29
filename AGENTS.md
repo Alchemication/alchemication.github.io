@@ -1,7 +1,9 @@
 # Working on alchemication
 
 Read README.md, especially “Don't touch”. Preserve Adam’s local edits.
-Commit or push only when explicitly asked. Pushing to master publishes immediately.
+After verification, commit and push completed work to `master` automatically
+unless Adam asks otherwise. Include only changes for the current task.
+Pushing publishes the site. Verify the live result after deployment.
 
 - Keep the public site static, accessible and free of trackers, external assets
   and build steps. Keep editor code and tests under `_editor/`, local only.
