@@ -1,39 +1,90 @@
-# alchemication.com
+# [alchemication.com](https://alchemication.com)
 
-Adam Napora's personal site: one static page with a short profile and links to
-his projects.
-Plain HTML and CSS, with no build step.
+Adam Napora’s personal site, built with plain HTML and CSS. The homepage,
+404 page and shared assets live here. Each linked project has its own repo.
 
-- `index.html`: the homepage
-- `404.html`: the missing-page message for this site. Project sites don't use it;
-  each needs its own
-- `assets/`: styles, favicon, font, link-preview image (`og.png`) and
-  `portrait.svg`, a one-line spiral engraving made from the old blog's banner photo
-  (`css/images/banner8.jpg` in the git history)
+## Quick start
 
-The 2017 Hexo blog that used to live here is in the git history. Its last
-commit is `de62c64`.
+From the repo root, start the local server with [uv](https://docs.astral.sh/uv/).
 
-## Preview
+```sh
+uv run _editor/serve.py
+```
 
-    python3 -m http.server
+| Open | Use it to |
+| --- | --- |
+| [Visual editor](http://127.0.0.1:8765/edit) | Edit the homepage and switch between desktop and mobile layouts |
+| [Homepage](http://127.0.0.1:8765/) | Preview the saved page without editing controls |
+| [404 page](http://127.0.0.1:8765/404.html) | Check the custom error page directly |
 
-Open <http://localhost:8000>. Project links such as `/zdrowskit/` give a 404
-locally, because those sites live in their own repos. The local server also
-shows its own error page; open `/404.html` to see ours.
+The server listens only on this computer. Stop it with Ctrl+C.
+There’s no build step or package installation.
 
-## Deploy
+## Edit and save
 
-GitHub Pages publishes the root of `master`. **Every push to `master` goes live.**
+Click a heading or paragraph to type. Select text to format it or add a link.
+Enter inserts a line break. Switch between **Desktop** and **Mobile** to
+check wrapping without losing your edits.
 
-## Don't touch
+| Action | macOS | Windows / Linux |
+| --- | --- | --- |
+| Save changes | ⌘S | Ctrl+S |
+| Undo | ⌘Z | Ctrl+Z |
+| Redo | ⇧⌘Z | Ctrl+Shift+Z |
 
-- **`CNAME`**: deleting or changing it can take the domain off this site and
-  every project site.
-- **The repo name**: this is the GitHub user site. Project sites are served at
-  `alchemication.com/<project>/` only because the custom domain is set here.
-- **The Pages setup**: deploy from a branch, no GitHub Actions.
-- **`.well-known/` and `_config.yml`**.
-- **Project paths**: never create root folders called `zdrowskit`, `cash-ash`,
-  `coinless`, `little-kino`, `muddy-puddles`, or the name of any other project
-  repo with a site. They could clash with those sites.
+- **Autosave** keeps the draft in this browser. **Reset** discards unsaved edits.
+- **Save changes** writes directly to `index.html`. Review with `git diff -- index.html`.
+  To reverse a save, undo and save again before reloading. Reloading clears undo history.
+- **Conflict when saving?** Copy your draft text first. Reload to see the changes
+  made on disk, reconcile the affected fields and save again.
+
+## Change the site
+
+| File | What to edit |
+| --- | --- |
+| [index.html](index.html) | Profile, projects, work history, page metadata and project icons |
+| [assets/site.css](assets/site.css) | Layout, typography, light and dark colours, portrait animation |
+| [assets/](assets/) | Fonts, spiral portrait, favicon and social preview image |
+| [404.html](404.html) | Missing-page message. Keep URLs root-absolute so they work at any depth |
+| [\_editor/](_editor/) | Local editor, server and tests. The public homepage loads none of this code |
+
+### Add a project
+
+1. In `index.html`, copy a list item under `ul.projects`. Update the title,
+   description and link. For a private project, follow Finch’s unlinked example.
+2. Add an SVG `<symbol>` near the top of the file and reference its ID from
+   the new item’s `<use>`. Set `--tint` to a colour variable defined in both
+   themes in `assets/site.css`.
+3. If adding a shortcut around the portrait, update the links and spacing
+   inside `.coin` separately. Keep the project list usable on its own.
+
+## Verify changes
+
+Check the homepage and 404 page at desktop and mobile widths in both colour
+schemes. Test project links on [the live site](https://alchemication.com).
+Paths like `/zdrowskit/` return 404 on the local server because the project
+sites are hosted separately.
+
+For editor changes, run both suites from the repo root with uv and Node.js.
+
+```sh
+uv run python -m unittest discover -s _editor
+node --test _editor/*.test.mjs
+```
+
+## Publish
+
+**Every push to `master` publishes the site.** Saving locally leaves the live
+site unchanged. Review `git status --short` and `git diff` before committing.
+GitHub Pages builds from the branch root and skips `_editor/` during the
+Jekyll build.
+
+### Don't touch
+
+- Keep `CNAME`, `.well-known/`, `_config.yml`, DNS and the repository name intact.
+  Other project sites depend on the same domain.
+- Keep GitHub Pages configured to deploy from the branch without GitHub Actions.
+- Leave project paths free. A root folder named after a project such as
+  `zdrowskit`, `cash-ash` or `coinless` can shadow its site.
+
+The archived 2017 Hexo blog is in Git history at `de62c64`.

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local editor · Adam Napora</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; height:100dvh; display:flex; flex-direction:column; background:#deddd6; font:14px system-ui; color:#25251f }
+header, footer, nav, .group { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+header, footer { padding:10px 16px; background:#fafaf7; justify-content:space-between }
+header { border-bottom:1px solid #cccac1 }
+footer { font-size:13px; border-top:1px solid #cccac1 }
+.group { gap:2px; padding:3px; border-radius:10px; background:#ebeae4 }
+button { font:inherit; font-weight:500; cursor:pointer; padding:0 10px; height:34px; background:transparent; color:inherit; border:0; border-radius:7px }
+button:hover, button[aria-pressed=true] { background:white; box-shadow:0 1px 3px #0002 }
+button:disabled { opacity:.5; cursor:default }
+#save { background:#25251f; color:#fff; padding-inline:16px }
+#save:hover { background:#45443b }
+#tools button { font-size:17px; min-width:34px; padding:0 6px }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; vertical-align:middle }
+main { flex:1; min-height:0; overflow:auto }
+iframe { display:block; margin:auto; border:0; height:100%; width:100%; min-width:1024px; background:white }
+iframe.mobile { width:390px; min-width:390px; max-height:844px; box-shadow:0 4px 24px #0002 }
+#status { overflow-wrap:anywhere }
+</style>
+<header>
+  <strong>Local editor</strong>
+  <nav aria-label="Preview width" class="group">
+    <button id="desktop" aria-pressed="true">Desktop</button>
+    <button id="mobile" aria-pressed="false">Mobile</button>
+  </nav>
+  <nav id="tools" aria-label="Text formatting" class="group">
+    <button data-command="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+    <button data-command="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+    <button data-command="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+    <button data-command="createLink" title="Add or edit link" aria-label="Add or edit link"><svg viewBox="0 0 24 24"><path d="M10 14l4-4M7 12l-2 2a4 4 0 0 0 6 6l3-3M17 12l2-2a4 4 0 0 0-6-6l-3 3"/></svg></button>
+    <button data-command="unlink" title="Remove link" aria-label="Remove link"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M7 12l-2 2a4 4 0 0 0 6 6l2-2M17 12l2-2a4 4 0 0 0-6-6l-2 2"/></svg></button>
+    <button data-command="undo" title="Undo (⌘Z / Ctrl+Z)" aria-label="Undo">↶</button>
+    <button data-command="redo" title="Redo (⇧⌘Z / Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+  </nav>
+  <nav aria-label="Draft"><button id="reset">Reset</button><button id="save" title="Save changes (⌘S / Ctrl+S)" disabled>Save changes</button></nav>
+</header>
+<main><iframe title="Editable homepage" src="/index.html"></iframe></main>
+<footer><span id="status" role="status">Loading…</span><span>Local only · Click text to edit, select to format</span></footer>
+<script type="module">
+import {safeLink, shortcutAction} from '/_editor/editor.mjs';
+
+const $ = selector => document.querySelector(selector);
+const frame = $('iframe');
+const statusLine = $('#status');
+const storageKey = 'alchemication.homepage';
+let doc, blocks, changes = [], selection;
+
+// Export only the inline markup used by the site, without browser editing styles.
+function markup(block) {
+  const clean = document.createElement('div');
+  function copy(node, parent) {
+    if (node.nodeType === 3) return parent.append(node.data);
+    if (node.nodeType !== 1) return;
+    let tag = node.localName;
+    if (tag === 'b') tag = 'strong';
+    if (tag === 'i') tag = 'em';
+    if (['strong','em','u','br','a'].includes(tag)) {
+      const el = document.createElement(tag);
+      if (tag === 'a') {
+        const href = node.getAttribute('href') || '';
+        if (!safeLink(href)) return parent.append(node.textContent);
+        el.setAttribute('href', href);
+        if (node.rel === 'me') el.rel = 'me';
+      }
+      parent.append(el);
+      parent = el;
+    }
+    node.childNodes.forEach(child => copy(child, parent));
+  }
+  block.childNodes.forEach(node => copy(node, clean));
+  return clean.innerHTML;
+}
+function save() {
+  changes = [];
+  for (const {el, field, before} of blocks) {
+    const after = markup(el);
+    if (before !== after) changes.push({field, before, after});
+  }
+  $('#save').disabled = saving || !changes.length;
+  statusLine.textContent = changes.length ? 'Saved in this browser · ' + changes.length + ' changed' : 'No edits yet';
+  try { localStorage.setItem(storageKey, JSON.stringify(changes)); }
+  catch { statusLine.textContent = 'Browser storage unavailable. Save before closing.'; }
+}
+function init() {
+  if (doc === frame.contentDocument) return;
+  doc = frame.contentDocument;
+  const css = doc.createElement('style');
+  css.textContent = '[contenteditable]:hover,[contenteditable]:focus{outline:1px dashed currentColor;outline-offset:3px;cursor:text} a{cursor:text}';
+  doc.head.append(css);
+  let draft = [];
+  try { draft = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
+  blocks = [...doc.querySelectorAll('h1,h2,h3,p')].map((el, i) => {
+    const field = (el.closest('section')?.getAttribute('aria-labelledby') || 'banner') + ' ' + el.localName + ' ' + i;
+    const before = markup(el);
+    const saved = draft.find(item => item.field === field && item.before === before);
+    if (saved) {
+      const template = document.createElement('template');
+      template.innerHTML = saved.after;
+      el.innerHTML = markup(template.content);
+    }
+    el.contentEditable = 'true';
+    return {el, field, before};
+  });
+  // Leave navigation disabled so editing a link never replaces the preview.
+  for (const event of ['click','auxclick','drop','dragstart']) doc.addEventListener(event, e => e.preventDefault());
+  doc.addEventListener('paste', e => {
+    e.preventDefault();
+    doc.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s*\n\s*/g,' '));
+  });
+  doc.addEventListener('beforeinput', e => {
+    if (e.inputType === 'insertParagraph') {
+      e.preventDefault();
+      doc.execCommand('insertLineBreak');
+    }
+  });
+  doc.addEventListener('selectionchange', () => {
+    const sel = doc.getSelection();
+    if (!sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    selection = (node.nodeType === 1 ? node : node.parentElement)?.closest('[contenteditable]')
+      ? range.cloneRange() : null;
+  });
+  doc.addEventListener('input', save);
+  doc.addEventListener('keydown', shortcut);
+  if (draft.some(item => !blocks.some(b => b.field === item.field && b.before === item.before))) {
+    localStorage.setItem(storageKey + '.previous', JSON.stringify(draft));
+    save();
+    statusLine.textContent = 'Source changed. Restored matching fields and backed up the previous draft in this browser.';
+  } else save();
+}
+for (const mode of ['desktop','mobile']) {
+  $('#' + mode).onclick = () => {
+    const mobile = mode === 'mobile';
+    const win = frame.contentWindow;
+    const visible = blocks.filter(({el}) => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < win.innerHeight;
+    });
+    const anchor = win.scrollY > 0 && (
+      visible.find(({el}) => el.contains(selection?.startContainer || null)) ||
+      visible.find(({el}) => el.getBoundingClientRect().bottom > win.innerHeight / 2) ||
+      visible[0]
+    );
+    const top = anchor && anchor.el.getBoundingClientRect().top;
+    frame.classList.toggle('mobile', mobile);
+    if (anchor) win.scrollBy(0, anchor.el.getBoundingClientRect().top - top);
+    else win.scrollTo(0, 0);
+    $('#desktop').setAttribute('aria-pressed', !mobile);
+    $('#mobile').setAttribute('aria-pressed', mobile);
+  };
+}
+$('#tools').onmousedown = e => e.preventDefault();
+$('#tools').onclick = e => {
+  const command = e.target.closest('button')?.dataset.command;
+  if (!command || !selection) return;
+  const range = selection.cloneRange();
+  let url;
+  if (command === 'createLink' || command === 'unlink') {
+    const node = range.startContainer;
+    const link = (node.nodeType === 1 ? node : node.parentElement).closest('a');
+    if (range.collapsed && link) range.selectNodeContents(link);
+    if (range.collapsed) {
+      statusLine.textContent = 'Select text or click inside a link first.';
+      return;
+    }
+    if (command === 'createLink') {
+      url = prompt('Link address', link?.getAttribute('href') || 'https://')?.trim();
+      if (!url) return;
+      if (!safeLink(url)) {
+        statusLine.textContent = 'Use https://, http://, mailto:, / or #.';
+        return;
+      }
+    }
+  }
+  frame.contentWindow.focus();
+  const sel = doc.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  doc.execCommand(command, false, url);
+  save();
+};
+$('#reset').onclick = () => {
+  if (!confirm('Discard edits in this browser? Saved changes will stay on disk.')) return;
+  localStorage.removeItem(storageKey);
+  location.reload();
+};
+let saving = false;
+function shortcut(event) {
+  const action = shortcutAction(event);
+  if (!action || !doc) return;
+  event.preventDefault();
+  if (action === 'save') return $('#save').click();
+  frame.contentWindow.focus();
+  doc.execCommand(action);
+  save();
+}
+document.addEventListener('keydown', shortcut);
+$('#save').onclick = async () => {
+  const snapshot = changes;
+  saving = true;
+  $('#save').disabled = $('#reset').disabled = true;
+  statusLine.textContent = 'Saving…';
+  let message;
+  try {
+    const result = await fetch('/save', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(snapshot)});
+    if (result.status === 409) {
+      message = 'Conflicting changes in index.html. Copy your edits before reloading.';
+    } else {
+      if (result.status !== 204) throw Error();
+      for (const {field, after} of snapshot) blocks.find(b => b.field === field).before = after;
+    }
+  } catch { message = 'Save failed. Check the local editor server and retry.'; }
+  saving = $('#reset').disabled = false;
+  save();
+  if (message || !changes.length) statusLine.textContent = message || 'Saved to index.html';
+};
+frame.onload = init;
+if (frame.contentDocument.readyState === 'complete' && frame.contentDocument.querySelector('h1')) init();
+</script>
+</html>
