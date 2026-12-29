@@ -147,6 +147,14 @@ li p a { color: var(--ink); }
   .entries li { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1.5rem; align-items: baseline; }
 }
 
+/* One column: the coin moves up, between the greeting and the paragraphs. */
+@media (max-width: 59.99rem) {
+  .banner:not(.whole) { row-gap: 0; }
+  .banner:not(.whole) > div:first-child { display: contents; }
+  .coin { order: 1; width: min(100%, 20rem); margin-block: 2rem .5rem; }
+  .about, .links { order: 2; }
+}
+
 @media (min-width: 60rem) {
   .banner:not(.whole) { grid-template-columns: 4fr 3fr; }
   section { display: grid; grid-template-columns: 13rem 1fr; gap: 0 2rem; }
