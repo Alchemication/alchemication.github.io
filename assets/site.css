@@ -1,5 +1,8 @@
 /* Shared by index.html and 404.html.
- * The page itself is ink on paper; the only colour is each project's own. */
+ *
+ * The theme is alchemy, after the domain: gold ground with ink lines by day,
+ * black ground with gold lines by night. Gold belongs to the banner; below it
+ * the only colour is each project's own. */
 
 @font-face {
   font-family: "Ysabeau";
@@ -10,93 +13,147 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #f2f4f1;
-  --ink: #1d2320;
-  --soft: #535c56;
-  --line: #cfd5cf;
+  --banner: #f2c91d;
+  --banner-ink: #1a1810;
+  --banner-text: #1a1810;
+  --paper: #fafaf7;
+  --ink: #1a1810;
+  --soft: #58564c;
+  --line: #d9d8cf;
 
   --zdrowskit: #5a6b42;
   --cash-ash: #cf4d1c;
   --coinless: #4b7d12;
   --little-kino: #99690a;
   --muddy-puddles: #b5447a;
+  --finch: #2c6c99;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #151917;
-    --ink: #e8ebe6;
-    --soft: #a3ada6;
-    --line: #303733;
+    --banner: #12110c;
+    --banner-ink: #f2c91d;
+    --banner-text: #eeebdf;
+    --paper: #1a1913;
+    --ink: #eeebdf;
+    --soft: #aeab9d;
+    --line: #37352b;
 
     --zdrowskit: #a9b784;
     --cash-ash: #ff7a48;
     --coinless: #b8ea78;
     --little-kino: #e3b64c;
     --muddy-puddles: #f7a1c4;
+    --finch: #8cc4ee;
   }
 }
 
 * { box-sizing: border-box; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
 
 body {
-  margin: 0 auto;
-  max-width: 46rem;
-  padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 3rem;
+  margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 1.25rem/1.45 "Ysabeau", "Gill Sans", "Optima", system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
 }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid; outline-offset: 4px; border-radius: 2px; }
+::selection { background: #f2c91d; color: #1a1810; }
 
 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.sign { display: block; width: 2.5rem; height: 2.5rem; }
+/* Full-width backgrounds, one shared column. */
+.banner, main { padding-inline: max(1.5rem, (100% - 70rem) / 2); }
+
+/* The banner */
+.banner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--banner);
+  color: var(--banner-text);
+}
+.banner.whole { min-height: 100vh; min-height: 100svh; }
 
 h1 {
-  margin: 1.5rem 0 0;
-  font-size: clamp(3.25rem, 13vw, 6rem);
+  color: var(--banner-ink);
+  font-size: clamp(3.25rem, 13vw, 6.5rem);
   font-weight: 500;
   line-height: .95;
   letter-spacing: -.025em;
 }
-
 .intro {
-  margin: 1.25rem 0 0;
-  max-width: 24em;
-  font-size: clamp(1.375rem, 4vw, 1.75rem);
-  line-height: 1.3;
-  color: var(--soft);
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+  max-width: 25em;
+  font-size: clamp(1.5rem, 4.4vw, 2.125rem);
+  line-height: 1.25;
   text-wrap: balance;
 }
+.about { display: grid; gap: .8rem; margin-top: 1.5rem; max-width: 34em; }
+.links { display: flex; gap: 1.5rem; margin-top: 1.5rem; font-weight: 600; }
 
-.projects { list-style: none; margin: clamp(3rem, 9vw, 5rem) 0 0; padding: 0; }
+/* The coin: the portrait, with a rim of ticks and projects laid over it. */
+.coin { display: grid; place-items: center; width: min(100%, 32rem); margin-inline: auto; color: var(--banner-ink); }
+.coin > * { grid-area: 1 / 1; }
+.coin img { display: block; width: 76%; height: auto; }
+.coin svg { width: 100%; }
+.coin .fine { stroke-width: 1.5; }
+.coin .ticks { stroke-width: 9; stroke-linecap: butt; stroke-dasharray: .3 2.7; }
+.coin svg { pointer-events: none; }
+.coin a { pointer-events: auto; }
+.coin a circle { fill: var(--banner); stroke-width: 1.5; }
+.coin a:hover circle { fill: var(--banner-ink); }
+.coin a:hover use { color: var(--banner); }
 
-.projects li {
-  position: relative; /* the link's ::after covers the row */
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: 0 1.5rem;
-  align-items: center;
-  padding: 1.4rem 0;
-  border-top: 1px solid var(--line);
+/* On arrival the line is drawn from the centre outwards, once. */
+@property --drawn { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .coin img {
+    -webkit-mask-image: radial-gradient(closest-side, #000 var(--drawn), transparent calc(var(--drawn) + 1%));
+    mask-image: radial-gradient(closest-side, #000 var(--drawn), transparent calc(var(--drawn) + 1%));
+    animation: draw 1.8s ease-out backwards;
+  }
+}
+@keyframes draw { from { --drawn: 0%; } }
+
+/* The sign for air, which is also an A: on the 404 page and the favicon. */
+.sign { display: block; width: 6rem; height: 6rem; margin-bottom: 1.5rem; color: var(--banner-ink); }
+
+/* Each section: its name, then its list; side by side when there is room. */
+main { padding-bottom: clamp(3rem, 8vw, 5rem); }
+section { margin-top: clamp(3rem, 7vw, 4.5rem); }
+h2 { padding-bottom: .9rem; font-size: 1.625rem; font-weight: 500; line-height: 1.15; }
+h3 { font-size: 1.625rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+
+li { border-top: 1px solid var(--line); padding: 1.3rem 0; }
+li p { max-width: 36em; color: var(--soft); }
+li h3 + p { margin-top: .2rem; }
+li p a { color: var(--ink); }
+
+.projects li { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1.5rem; padding-block: 1.6rem; }
+.projects svg { width: 3rem; height: 3rem; color: var(--tint, var(--soft)); }
+.projects h3 a { text-decoration-color: var(--tint, currentColor); text-decoration-thickness: 2px; }
+.projects h3 a:hover { text-decoration-thickness: 4px; }
+.projects .what { margin-bottom: .5rem; color: var(--ink); }
+
+@media (min-width: 40rem) {
+  .entries li { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1.5rem; align-items: baseline; }
 }
 
-.projects svg { width: 3rem; height: 3rem; color: var(--tint, var(--soft)); }
-.projects h2 { margin: 0; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
-.projects p { margin: .2rem 0 0; color: var(--soft); text-wrap: pretty; }
-.projects a { text-decoration-color: transparent; }
-.projects a::after { content: ""; position: absolute; inset: 0; }
-.projects li:hover a { text-decoration-color: var(--tint, currentColor); text-decoration-thickness: 2px; }
-.projects a:focus-visible { outline: none; }
-.projects a:focus-visible::after { outline: 2px solid; outline-offset: -2px; border-radius: 4px; }
-
-footer { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+@media (min-width: 60rem) {
+  .banner:not(.whole) { grid-template-columns: 4fr 3fr; }
+  section { display: grid; grid-template-columns: 13rem 1fr; gap: 0 2rem; }
+  h2 { padding-top: 1.3rem; border-top: 1px solid var(--line); }
+}
 
 @media (max-width: 30rem) {
-  .projects li { grid-template-columns: 2.5rem 1fr; column-gap: 1rem; align-items: start; }
+  .projects li { grid-template-columns: 2.5rem 1fr; column-gap: 1rem; }
   .projects svg { width: 2.5rem; height: 2.5rem; }
 }

@@ -1,11 +1,15 @@
 # alchemication.com
 
-Adam Napora's personal site: one static page linking to his projects.
+Adam Napora's personal site: one static page with a short profile and links to
+his projects.
 Plain HTML and CSS, with no build step.
 
 - `index.html`: the homepage
-- `404.html`: the missing-page message, also shown under the project sites
-- `assets/`: styles, favicon and font for those two pages
+- `404.html`: the missing-page message for this site. Project sites don't use it;
+  each needs its own
+- `assets/`: styles, favicon, font, link-preview image (`og.png`) and
+  `portrait.svg`, a one-line spiral engraving made from the old blog's banner photo
+  (`css/images/banner8.jpg` in the git history)
 
 The 2017 Hexo blog that used to live here is in the git history. Its last
 commit is `de62c64`.

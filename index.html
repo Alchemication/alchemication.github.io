@@ -3,69 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adam Napora</title>
-  <meta name="description" content="Adam Napora makes small software for health, money and play. Projects: zdrowskit, CashAsh, Coinless, Little Kino and Muddy Puddles.">
+  <title>Adam Napora · Applied AI, agents and evaluations</title>
+  <meta name="description" content="Adam Napora leads AI engineering at Proofpoint in Cork, Ireland, working on agents and evaluations. Previously at Knowunity, Miro and Apple.">
   <link rel="canonical" href="https://alchemication.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Adam Napora">
-  <meta property="og:description" content="I make small software for health, money and play.">
+  <meta property="og:description" content="I lead an applied AI team. We build agents, and the evaluations that show whether they work.">
   <meta property="og:url" content="https://alchemication.com/">
+  <meta property="og:image" content="https://alchemication.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Adam Napora. I lead an applied AI team.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f2c91d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12110c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ysabeau-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <header>
-    <!-- The alchemical sign for air, which is also an A. -->
-    <svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 29 27H3Z M9.8 19H22.2"/></svg>
-    <h1>Adam Napora</h1>
-    <p class="intro">I make small software for health, money and play.</p>
+  <!-- Each project's drawing, used in the emblem and in the list. -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="zdrowskit" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path fill="currentColor" d="m24 2.5 4.5 4.5-4.5 4.5L19.5 7Z M41 19.5l4.5 4.5-4.5 4.5-4.5-4.5Z"/><path d="M14 25h5l3-7 4 13 3-6h4"/></symbol>
+    <symbol id="cash-ash" viewBox="0 0 48 48"><path d="M26 7.1A17 17 0 1 0 26 40.9l-3-7 4-6-5-7 5-6Z"/><path stroke-width="3.5" d="M33 14h0M32 23h0M34 32h0"/><path stroke-width="2.5" d="M39 9h0M39 19h0M40 27h0M40 37h0M45 14h0M45.5 23h0"/></symbol>
+    <symbol id="coinless" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><rect x="21" y="14" width="6" height="20" rx="3"/><path d="m11.3 11.3 25.4 25.4"/></symbol>
+    <symbol id="little-kino" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="28" rx="6"/><path d="m17 4 7 8 7-8M5.5 34c7-9 14-9 20-2 5-5 11-5 17 0"/><circle cx="33" cy="21" r="3"/></symbol>
+    <symbol id="muddy-puddles" viewBox="0 0 48 48"><ellipse cx="24" cy="35" rx="19" ry="8"/><ellipse cx="24" cy="35" rx="9" ry="3"/><path d="M24 6c4 6 6 8.5 6 12a6 6 0 0 1-12 0c0-3.5 2-6 6-12ZM9 17l2 5M39 17l-2 5"/></symbol>
+    <symbol id="finch" viewBox="0 0 48 48"><path d="M5 18l6-3.5c1.5-5 5.5-7.5 10-7.5 6 0 9.5 4 11 9.5L44 37l-11-4c-3 3-7 4-11 4-8 0-12.5-6-12-13l1-9.5M17 23c2 6 7 8.5 14 7M20 37v5M26 36.5V42"/><path stroke-width="3" d="M18 14h0"/></symbol>
+  </svg>
+
+  <header class="banner">
+    <div>
+      <h1>Adam Napora</h1>
+      <p class="intro">I lead an applied AI team. We build agents, and the evaluations that show whether they work.</p>
+      <div class="about">
+        <p>I’m based in Cork, Ireland, and lead AI engineering there for Proofpoint. Before that I ran AI at Knowunity, managed Miro’s ML platform team, and spent a decade at Apple.</p>
+        <p>I still write code every day. In my own time it goes into software for my health, my money and a bit of play.</p>
+      </div>
+      <p class="links"><a href="https://github.com/Alchemication" rel="me">GitHub</a> <a href="https://www.linkedin.com/in/adam-napora-634b195b" rel="me">LinkedIn</a></p>
+    </div>
+    <!-- A coin: the portrait is one spiral line, and the projects sit on the rim.
+         The rim is decorative; the list below has the same links. -->
+    <div class="coin">
+      <img src="/assets/portrait.svg" width="474" height="474" alt="Portrait of Adam Napora in sunglasses, engraved as a single spiral line">
+      <svg viewBox="-12 -12 624 624" aria-hidden="true">
+        <circle class="fine" cx="300" cy="300" r="270"/>
+        <circle class="ticks" pathLength="360" cx="300" cy="300" r="256"/>
+        <a href="/zdrowskit/" tabindex="-1"><circle cx="300.0" cy="30.0" r="38"/><use href="#zdrowskit" x="277.0" y="7.0" width="46" height="46"/></a>
+        <a href="/cash-ash/" tabindex="-1"><circle cx="556.8" cy="216.6" r="38"/><use href="#cash-ash" x="533.8" y="193.6" width="46" height="46"/></a>
+        <a href="/coinless/" tabindex="-1"><circle cx="458.7" cy="518.4" r="38"/><use href="#coinless" x="435.7" y="495.4" width="46" height="46"/></a>
+        <a href="/little-kino/" tabindex="-1"><circle cx="141.3" cy="518.4" r="38"/><use href="#little-kino" x="118.3" y="495.4" width="46" height="46"/></a>
+        <a href="/muddy-puddles/" tabindex="-1"><circle cx="43.2" cy="216.6" r="38"/><use href="#muddy-puddles" x="20.2" y="193.6" width="46" height="46"/></a>
+      </svg>
+    </div>
   </header>
 
   <main>
-    <!-- To add a project: copy an <li>. The drawing's colour is --tint, defined
-         per project in site.css; without one it is grey. -->
-    <ul class="projects" role="list" aria-label="Projects">
-      <li style="--tint: var(--zdrowskit)">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path fill="currentColor" d="m24 2.5 4.5 4.5-4.5 4.5L19.5 7Z M41 19.5l4.5 4.5-4.5 4.5-4.5-4.5Z"/><path d="M14 25h5l3-7 4 13 3-6h4"/></svg>
-        <div>
-          <h2><a href="/zdrowskit/">zdrowskit</a></h2>
-          <p>A private, self-hosted Apple Health coach that talks to you in Telegram.</p>
-        </div>
-      </li>
-      <li style="--tint: var(--cash-ash)">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 7.1A17 17 0 1 0 26 40.9l-3-7 4-6-5-7 5-6Z"/><path stroke-width="3.5" d="M33 14h0M32 23h0M34 32h0"/><path stroke-width="2.5" d="M39 9h0M39 19h0M40 27h0M40 37h0M45 14h0M45.5 23h0"/></svg>
-        <div>
-          <h2><a href="/cash-ash/">CashAsh</a></h2>
-          <p>Weekly AI-assisted research for a small personal stock portfolio, where the decisions stay with me.</p>
-        </div>
-      </li>
-      <li style="--tint: var(--coinless)">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><rect x="21" y="14" width="6" height="20" rx="3"/><path d="m11.3 11.3 25.4 25.4"/></svg>
-        <div>
-          <h2><a href="/coinless/">Coinless</a></h2>
-          <p>A couch-friendly MAME arcade front end for the Mac.</p>
-        </div>
-      </li>
-      <li style="--tint: var(--little-kino)">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="28" rx="6"/><path d="m17 4 7 8 7-8M5.5 34c7-9 14-9 20-2 5-5 11-5 17 0"/><circle cx="33" cy="21" r="3"/></svg>
-        <div>
-          <h2><a href="/little-kino/">Little Kino</a></h2>
-          <p>Little worlds from old cartoons to visit together, a few minutes at a time.</p>
-        </div>
-      </li>
-      <li style="--tint: var(--muddy-puddles)">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="35" rx="19" ry="8"/><ellipse cx="24" cy="35" rx="9" ry="3"/><path d="M24 6c4 6 6 8.5 6 12a6 6 0 0 1-12 0c0-3.5 2-6 6-12ZM9 17l2 5M39 17l-2 5"/></svg>
-        <div>
-          <h2><a href="/muddy-puddles/">Muddy Puddles</a></h2>
-          <p>A simple, toddler-friendly browser game, made with AI.</p>
-        </div>
-      </li>
-    </ul>
-  </main>
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <!-- To add a project: copy an <li>, add its drawing as a <symbol> above and
+         its colour (--tint) in site.css. -->
+      <ul class="projects" role="list">
+        <li style="--tint: var(--zdrowskit)">
+          <svg aria-hidden="true"><use href="#zdrowskit"/></svg>
+          <div>
+            <h3><a href="/zdrowskit/">zdrowskit</a></h3>
+            <p class="what">A private, self-hosted Apple Health coach that talks to you in Telegram.</p>
+            <p>My watch collects thousands of data points a week, and Apple shows me rings. This is what I think health notifications should be: a coach that knows my goals, injuries and journal, and stays quiet when there is nothing to say. Its models compete on a <a href="/zdrowskit/evals/">public leaderboard</a>.</p>
+          </div>
+        </li>
+        <li style="--tint: var(--cash-ash)">
+          <svg aria-hidden="true"><use href="#cash-ash"/></svg>
+          <div>
+            <h3><a href="/cash-ash/">CashAsh</a></h3>
+            <p class="what">Weekly AI-assisted research for a small personal stock portfolio, where the decisions stay with me.</p>
+            <p>Asking a model to respect a limit is only a suggestion, so here the limits are code. What I’m after is a research habit I can repeat: what changed, what is still unknown, and what would change my mind.</p>
+          </div>
+        </li>
+        <li style="--tint: var(--coinless)">
+          <svg aria-hidden="true"><use href="#coinless"/></svg>
+          <div>
+            <h3><a href="/coinless/">Coinless</a></h3>
+            <p class="what">A couch-friendly MAME arcade front end for the Mac.</p>
+            <p>As a teenager in Poraj, Poland, I put every coin I had into the town’s only fighting-game cabinet, in a little arcade by the pool that opened only in summer. Years later I got that game running again, but it took long commands and a dozen keys to remember. So I built the arcade I wanted.</p>
+          </div>
+        </li>
+        <li style="--tint: var(--little-kino)">
+          <svg aria-hidden="true"><use href="#little-kino"/></svg>
+          <div>
+            <h3><a href="/little-kino/">Little Kino</a></h3>
+            <p class="what">Little worlds from old cartoons to visit together, a few minutes at a time.</p>
+            <p>Making Muddy Puddles left me wondering what else could grow out of a cartoon and a childhood memory. So this is neither a cartoon nor a game: there is nothing to win, and the visit ends when the dog goes to sleep.</p>
+          </div>
+        </li>
+        <li style="--tint: var(--muddy-puddles)">
+          <svg aria-hidden="true"><use href="#muddy-puddles"/></svg>
+          <div>
+            <h3><a href="/muddy-puddles/">Muddy Puddles</a></h3>
+            <p class="what">A simple, toddler-friendly browser game, made with AI.</p>
+            <p>I made it to teach my child the arrow keys, and we had a lot of fun playing it together. The prompt is public, so other models can have a go and the results can be compared.</p>
+          </div>
+        </li>
+        <li style="--tint: var(--finch)">
+          <svg aria-hidden="true"><use href="#finch"/></svg>
+          <div>
+            <h3>Finch</h3>
+            <p class="what">A household ledger for two, with a private repo for now.</p>
+            <p>Running a home takes a lot of remembering. Finch keeps the documents, renewal dates and decisions in one place, checks the bank statements and spots when a regular payment goes up, so my partner and I can carry less of it in our heads.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-  <footer>
-    <a href="https://github.com/Alchemication" rel="me">GitHub</a>
-  </footer>
+    <section aria-labelledby="work">
+      <h2 id="work">Work</h2>
+      <ul class="entries" role="list">
+        <li>
+          <p class="when">2025 – now</p>
+          <div>
+            <h3>Proofpoint</h3>
+            <p>I lead the AI engineering team in Cork, working on agents, evaluations and threat detection.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2023 – 2025</p>
+          <div>
+            <h3>Knowunity</h3>
+            <p>AI Lead at a Berlin startup. We shipped language-model, image, search and recommendation features to more than 15 million students.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2022 – 2023</p>
+          <div>
+            <h3>Miro</h3>
+            <p>Engineering Manager for the ML platform that product teams used to train, serve and monitor models.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2012 – 2022, 2023</p>
+          <div>
+            <h3>Apple</h3>
+            <p>From full-stack engineer to senior ML engineer, building data, software and AI systems for supply chain and operations.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Also</h2>
+      <ul class="entries" role="list">
+        <li>
+          <p class="when">Open data</p>
+          <p><a href="https://huggingface.co/datasets/proofpoint-ai/emailbench">emailbench</a>, my team’s public benchmark of how well language models understand email.</p>
+        </li>
+        <li>
+          <p class="when">Speaking</p>
+          <p>Panel on turning research into market impact, Cyber Research Conference Ireland, 2026.</p>
+        </li>
+        <li>
+          <p class="when">Study</p>
+          <p>MSc in Artificial Intelligence, University of Limerick, with first class honours.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

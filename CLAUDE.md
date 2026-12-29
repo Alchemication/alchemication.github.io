@@ -10,7 +10,9 @@ Read `README.md` first. Its "Don't touch" list is binding.
   backend.
 - Don't rename this repo or create another one, change Cloudflare or DNS, or
   edit the project repos. Only link to the project sites.
-- Don't invent facts about Adam, his job or his experience.
+- Don't invent facts about Adam, his job or his experience. Never publish
+  internal details or figures from his employers, and keep CV files out of this
+  public repo.
 - Keep links in `404.html` root-absolute; it is shown at any URL depth.
 - Keep pages responsive and accessible, in light and dark mode.
 
