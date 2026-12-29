@@ -97,7 +97,7 @@ h1 {
   text-wrap: balance;
 }
 .about { display: grid; gap: .8rem; margin-top: 1.5rem; max-width: 34em; }
-.links { display: flex; gap: 1.5rem; margin-top: 1.5rem; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-weight: 600; }
 
 /* The coin: the portrait, with a rim of ticks and projects laid over it. */
 .coin { position: relative; display: grid; place-items: center; width: min(100%, 32rem); margin-inline: auto; color: var(--banner-ink); }
@@ -180,6 +180,9 @@ h1 {
 /* Each section: its name, then its list; side by side when there is room. */
 main { padding-bottom: clamp(3rem, 8vw, 5rem); }
 section { margin-top: clamp(3rem, 7vw, 4.5rem); }
+.contact { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.contact p { max-width: 36em; }
+.contact p + p:not(.links) { margin-top: .8rem; }
 h2 { padding-bottom: .9rem; font-size: 1.625rem; font-weight: 500; line-height: 1.15; }
 h3 { font-size: 1.625rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
 
