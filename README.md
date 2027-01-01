@@ -57,6 +57,9 @@ check wrapping without losing your edits.
    themes in `assets/site.css`.
 3. If adding a shortcut around the portrait, update the links and spacing
    inside `.coin` separately. Keep the project list usable on its own.
+4. Keep [sitemap.xml](sitemap.xml) in sync with public project URLs.
+   [robots.txt](robots.txt) points crawlers to the sitemap. Check both files
+   on the live site because the editor server only previews HTML and assets.
 
 ## Verify changes
 
