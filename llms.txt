@@ -1,0 +1,20 @@
+# Adam Napora
+
+> I lead Proofpoint’s Applied AI Research team in Cork, Ireland. I work on AI agents and how to evaluate them. In the evenings I build things for myself and my family.
+
+## Profile
+
+- [Adam Napora](https://alchemication.com/): My work history, projects and contact details.
+
+## Evaluations
+
+- [zdrowskit leaderboard](https://alchemication.com/zdrowskit/evals/): How models perform as a personal health coach.
+- [emailbench](https://huggingface.co/datasets/proofpoint-ai/emailbench): My team’s public benchmark for how well language models understand email.
+
+## Personal projects
+
+- [zdrowskit](https://alchemication.com/zdrowskit/): A self-hosted coach that uses Apple Health data and talks to me in Telegram.
+- [CashAsh](https://alchemication.com/cash-ash/): Weekly AI-assisted research for my stock portfolio. I make the decisions.
+- [Coinless](https://alchemication.com/coinless/): A MAME arcade front end for playing on a Mac from the couch.
+- [Little Kino](https://alchemication.com/little-kino/): Short interactive visits to the worlds of Polish and Czech cartoons I grew up with.
+- [Muddy Puddles](https://alchemication.com/muddy-puddles/): A browser game I made for my child to learn the arrow keys.
