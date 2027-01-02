@@ -80,6 +80,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   background: var(--banner);
   color: var(--banner-text);
 }
+.banner:not(.whole) { padding-block: 2rem; }
 .banner.whole { min-height: 100vh; min-height: 100svh; }
 
 h1 {
@@ -167,6 +168,7 @@ h1 {
 /* Each section: its name, then its list; side by side when there is room. */
 main { padding-bottom: clamp(3rem, 8vw, 5rem); }
 section { margin-top: clamp(3rem, 7vw, 4.5rem); }
+main > section:first-child { margin-top: 1.5rem; }
 .contact { border-top: 1px solid var(--line); padding-top: 1.3rem; }
 .contact p { max-width: 36em; }
 .contact p + p:not(.links) { margin-top: .8rem; }
@@ -193,11 +195,16 @@ li p a { color: var(--ink); }
   .banner:not(.whole) { row-gap: 0; }
   .banner:not(.whole) > div:first-child { display: contents; }
   .coin { order: 1; width: min(100%, 20rem); margin-block: 2rem .5rem; }
-  .about, .links { order: 2; }
+  .about { order: 2; }
 }
 
 @media (min-width: 60rem) {
-  .banner:not(.whole) { grid-template-columns: 4fr 3fr; }
+  /* Kept tight so the Projects heading shows on a laptop without scrolling. */
+  .banner:not(.whole) { grid-template-columns: 4fr 3fr; padding-block: 1.75rem; }
+  .banner:not(.whole) h1 { font-size: 6rem; }
+  .banner:not(.whole) .intro { margin-top: 2rem; }
+  .banner .links { margin-top: 1rem; }
+  main > section:first-child { margin-top: .5rem; }
   section { display: grid; grid-template-columns: 13rem 1fr; gap: 0 2rem; }
   h2 { padding-top: 1.3rem; border-top: 1px solid var(--line); }
 }
